@@ -10199,5 +10199,242 @@ if('serviceWorker' in navigator && location.hostname.includes('github.io')){
 })();
 
 </script>
+<script>
+(function(){
+// ===== بلوك تواصل مع المدرس (بوابة ولي الأمر) - غيّر القيم دي بس =====
+var CONTACT={
+  name:'مستر أحمد حسن',
+  youtube:'https://youtube.com/@mrahmedhassan1',
+  facebook:'https://www.facebook.com/share/19opKoyigr/',
+  phone:'01013308278'
+};
+function wa(p){p=String(p).replace(/\D/g,'');if(p.indexOf('0020')===0)p=p.slice(2);else if(p.indexOf('0')===0)p='2'+p;return p;}
+function btn(href,bg,label,ext){return '<a href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;border-radius:12px;background:'+bg+';color:#fff!important;text-decoration:none;font-weight:800;font-size:.88rem;font-family:Cairo,sans-serif;">'+label+'</a>';}
+function card(){
+  var c=CONTACT,h='';
+  if(c.youtube)h+=btn(c.youtube,'#dc2626','▶️ قناة اليوتيوب',1);
+  if(c.facebook)h+=btn(c.facebook,'#1d4ed8','📘 صفحة الفيسبوك',1);
+  if(c.phone){h+=btn('tel:'+c.phone,'#0f766e','📞 اتصل');h+=btn('https://wa.me/'+wa(c.phone),'#16a34a','💬 واتساب',1);}
+  if(!h)return '';
+  return '<div id="parentContactCard" style="margin:0 0 16px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);">'
+   +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#0d9488);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">👨‍🏫</div>'
+   +'<div><div style="font-weight:900;color:var(--txt);">'+c.name+'</div><div style="font-size:.78rem;color:var(--txt2);">تابعنا وتواصل معنا في أي وقت</div></div></div>'
+   +'<div style="display:flex;flex-wrap:wrap;gap:8px;">'+h+'</div></div>';
+}
+function loginBlock(){
+  var c=CONTACT,h='';
+  var b=function(href,bg,l,e){return '<a href="'+href+'"'+(e?' target="_blank" rel="noopener"':'')+' style="flex:1 1 45%;display:flex;align-items:center;justify-content:center;padding:9px 6px;border-radius:10px;background:'+bg+';color:#fff!important;text-decoration:none;font-weight:800;font-size:.8rem;font-family:Cairo,sans-serif;">'+l+'</a>';};
+  if(c.youtube)h+=b(c.youtube,'#dc2626','▶️ يوتيوب',1);
+  if(c.facebook)h+=b(c.facebook,'#1d4ed8','📘 فيسبوك',1);
+  if(c.phone){h+=b('tel:'+c.phone,'#0f766e','📞 اتصل');h+=b('https://wa.me/'+wa(c.phone),'#16a34a','💬 واتساب',1);}
+  if(!h)return '';
+  return '<div id="loginContactCard" style="margin-top:14px;border-top:1px solid rgba(148,163,184,.3);padding-top:12px;text-align:center;"><div style="font-weight:800;font-size:.85rem;margin-bottom:8px;color:#e2e8f0;">👨‍🏫 '+c.name+' — تواصل معنا</div><div style="display:flex;flex-wrap:wrap;gap:6px;">'+h+'</div></div>';
+}
+try{var lc=document.querySelector('#parentSplash .login-card');if(lc&&!document.getElementById('loginContactCard'))lc.insertAdjacentHTML('beforeend',loginBlock());}catch(e){}
+var o=window.renderParentOverview;
+if(typeof o!=='function')return;
+window.renderParentOverview=function(s){
+  o.apply(this,arguments);
+  try{var d=document.getElementById('parentContent');if(d&&!d.querySelector('#parentContactCard'))d.insertAdjacentHTML('afterbegin',card());}catch(e){}
+};
+})();
+
+</script>
+<script>
+(function(){
+// ===== انترو اللوجو المتحرك (حوالي ثانيتين) - بيتشال لوحده ومش بيمنع الدخول =====
+try{
+  var src=null,im=document.querySelector('#parentSplash .login-card img')||document.querySelector('#splash img');
+  if(im)src=im.getAttribute('src');
+  if(!src||document.getElementById('introLogo'))return;
+  var dark=(localStorage.getItem('qaisar_theme')||'light')==='dark';
+  var st=document.createElement('style');
+  st.textContent='#introLogo{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;animation:ilOut .5s ease 1.7s forwards}'
+  +'#introLogo .il-img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #c9a227;animation:ilIn .9s cubic-bezier(.34,1.56,.64,1) both,ilGlow 1.2s ease-in-out .6s 1}'
+  +'#introLogo .il-t{font-family:Cairo,sans-serif;font-weight:900;font-size:1.5rem;opacity:0;animation:ilTx .6s ease .6s forwards}'
+  +'#introLogo .il-d{width:70px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#c9a227,transparent);transform:scaleX(0);animation:ilLn .7s ease .8s forwards}'
+  +'@keyframes ilIn{from{opacity:0;transform:scale(.3) rotate(-200deg)}to{opacity:1;transform:scale(1) rotate(0)}}'
+  +'@keyframes ilGlow{0%,100%{box-shadow:0 0 18px rgba(201,162,39,.4)}50%{box-shadow:0 0 46px rgba(201,162,39,.95)}}'
+  +'@keyframes ilTx{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'
+  +'@keyframes ilLn{to{transform:scaleX(1)}}'
+  +'@keyframes ilOut{to{opacity:0;visibility:hidden}}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='introLogo';
+  d.style.background=dark?'radial-gradient(ellipse at center,#0d1f38 0%,#050d1a 100%)':'radial-gradient(ellipse at center,#ffffff 0%,#e6f4f1 100%)';
+  d.innerHTML='<img class="il-img" alt=""><div class="il-t" style="color:'+(dark?'#f0c040':'#0f766e')+'">👑 سنتر القيصر</div><div class="il-d"></div>';
+  d.querySelector('img').src=src;
+  document.body.appendChild(d);
+  setTimeout(function(){try{d.remove();st.remove();}catch(e){}},2400);
+}catch(e){}
+})();
+(function(){
+// ===== اللوجو يتحرك لما تلمسه أو تعدي عليه بالماوس =====
+try{
+  var st=document.createElement('style');
+  st.textContent='.logoBounce{animation:logoB .8s cubic-bezier(.34,1.56,.64,1)!important;cursor:pointer}'
+  +'@keyframes logoB{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.18) rotate(-12deg);box-shadow:0 0 46px rgba(201,162,39,.95)}70%{transform:scale(.94) rotate(8deg)}100%{transform:scale(1) rotate(0)}}'
+  +'#splash img,#parentSplash .login-card img{cursor:pointer}';
+  document.head.appendChild(st);
+  var go=function(e){var t=e.currentTarget;if(t._lb)return;t._lb=1;t.classList.add('logoBounce');setTimeout(function(){t.classList.remove('logoBounce');t._lb=0;},850);};
+  document.querySelectorAll('#splash img,#parentSplash .login-card img').forEach(function(i){
+    i.addEventListener('mouseenter',go);i.addEventListener('touchstart',go,{passive:true});i.addEventListener('click',go);
+  });
+}catch(e){}
+})();
+
+</script>
+<script>
+(function(){
+// ===== كارت الطالب الجديد في بوابة ولي الأمر (شكل فقط، نفس البيانات) =====
+var o=window.renderParentOverview; if(typeof o!=='function')return;
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+window.renderParentOverview=function(student){
+  o.apply(this,arguments);
+  try{
+    var c=document.getElementById('parentContent'); if(!c||!student)return;
+    var hero=null; [].slice.call(c.children).forEach(function(e){ if(!hero&&/07111f/.test(e.getAttribute('style')||''))hero=e; });
+    if(!hero)return;
+    var att=(DB.attendance||[]).filter(function(a){return a.studentId===student.id;});
+    var pres=att.filter(function(a){return a.status==='present';}).length;
+    var pct=att.length?Math.round(pres/att.length*100):null;
+    var month=today().slice(0,7);
+    var paid=(DB.payments||[]).some(function(p){return p.studentId===student.id&&p.status==='paid'&&p.month===month;});
+    var av=student.photoData?'<img src="'+student.photoData+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc((student.name||'؟').trim().charAt(0));
+    var gname=''; try{gname=getGroupName(student.groupId)||'';}catch(e){}
+    var ring=pct===null?'<div style="width:64px;height:64px;border-radius:50%;border:5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:.7rem;font-weight:700">حضور —</div>'
+     :'<div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(#16a34a '+(pct*3.6)+'deg,var(--border) 0);display:flex;align-items:center;justify-content:center"><div style="width:48px;height:48px;border-radius:50%;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#16a34a;font-size:.9rem;line-height:1">'+pct+'%<small style="font-size:.5rem;color:var(--txt2);font-weight:600">حضور</small></div></div>';
+    hero.removeAttribute('style');
+    hero.innerHTML='<div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px;text-align:right"><div style="height:64px;background:linear-gradient(120deg,#0f766e,#0e7490)"></div>'
+     +'<div style="padding:0 18px;margin-top:-40px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px"><div style="width:84px;height:84px;flex:none;border-radius:50%;border:4px solid var(--bg2);background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;font-size:2rem;font-weight:900;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.2)">'+av+'</div>'
+     +ring+'</div>'
+     +'<div style="padding:12px 18px 12px"><div style="font-size:1.25rem;font-weight:900;color:var(--txt);line-height:1.5;word-break:normal;overflow-wrap:anywhere">'+esc(student.name)+'</div><div style="font-size:.82rem;color:var(--txt2);line-height:1.6;margin-top:2px">'+esc(student.grade||'')+(gname?' — '+esc(gname):'')+'</div></div>'
+     +'<div style="display:flex;gap:8px;padding:0 18px 16px;flex-wrap:wrap"><span style="background:'+(paid?'rgba(22,163,74,.15);color:#16a34a':'rgba(220,38,38,.12);color:#dc2626')+';border-radius:20px;padding:4px 12px;font-size:.75rem;font-weight:700">'+(paid?'✔ رسوم الشهر مدفوعة':'⚠ رسوم الشهر غير مدفوعة')+'</span>'
+     +(student.code?'<span style="background:var(--bg3);color:var(--txt2);border-radius:20px;padding:4px 12px;font-size:.75rem;font-weight:700">🔑 '+esc(student.code)+'</span>':'')+'</div></div>';
+  }catch(e){}
+};
+})();
+
+</script>
+<script>
+(function(){
+// ===== بانر الترحيب في لوحة التحكم (قراءة فقط، نفس أزرار برنامجه) =====
+var o=window.renderDashboard; if(typeof o!=='function')return;
+window.renderDashboard=function(){
+  var r=o.apply(this,arguments);
+  try{
+    var tab=document.getElementById('tab-dashboard'); if(!tab)return r;
+    var date=(document.getElementById('dashDate')||{}).value||today();
+    var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var d=new Date(date+'T12:00:00'); if(isNaN(d))d=new Date();
+    var h=new Date().getHours();
+    var greet=h<5?'مساء الخير':h<12?'صباح الخير':h<17?'أهلا بيك':'مساء الخير';
+    var dn=days[d.getDay()];
+    var gToday=(DB.groups||[]).filter(function(g){return g.schedule&&String(g.schedule).indexOf(dn)>-1;}).length;
+    var m=date.slice(0,7);
+    var late=(DB.students||[]).filter(function(s){return !(DB.payments||[]).some(function(p){return p.studentId===s.id&&p.month===m&&(p.status==='paid'||p.status==='partial');});}).length;
+    var bs='border-radius:12px;padding:10px 16px;font-weight:800;font-family:Cairo,sans-serif;cursor:pointer;font-size:.88rem;';
+    var html='<div id="dashWelcome" style="background:linear-gradient(120deg,#0f766e,#0e7490);color:#fff;border-radius:20px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 10px 26px rgba(15,118,110,.3)">'
+     +'<div style="min-width:220px"><div style="font-size:1.4rem;font-weight:900;color:#fff">'+greet+' يا مستر أحمد 👋</div>'
+     +'<div style="opacity:.92;font-size:.9rem;margin-top:4px;color:#fff">'+dn+' '+d.getDate()+' '+months[d.getMonth()]+(gToday?' · '+(gToday===1?'مجموعة واحدة':gToday===2?'مجموعتين':gToday+' مجموعات')+' النهاردة':'')+(late?' · <span onclick="showTab(\'payments\')" style="cursor:pointer;text-decoration:underline">'+(late===1?'طالب واحد متأخر':late===2?'طالبين متأخرين':late+' متأخرين')+' في الدفع</span>':' · مفيش متأخرين في الدفع')+'</div></div>'
+     +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+     +'<button onclick="showTab(\'attendance\')" style="background:#fff;color:#0f766e;border:none;'+bs+'">✅ تسجيل حضور</button>'
+     +'<button onclick="openModal(\'addPayment\')" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);'+bs+'">💰 دفعة جديدة</button>'
+     +'<button onclick="openModal(\'addStudent\')" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);'+bs+'">➕ طالب جديد</button></div></div>';
+    var old=document.getElementById('dashWelcome'); if(old)old.remove();
+    tab.insertAdjacentHTML('afterbegin',html);
+  }catch(e){}
+  return r;
+};
+})();
+
+</script>
+
+<style id="loginGlassA">
+/* login look A: glass on navy (additive, styling only) */
+:is(#splash,#parentSplash){background:radial-gradient(600px 400px at 15% 20%,rgba(20,184,166,.55),transparent 60%),radial-gradient(600px 500px at 85% 80%,rgba(240,192,64,.45),transparent 60%),#070f1d!important}
+:is(#splash,#parentSplash) .login-card{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22)!important;border-radius:28px!important;box-shadow:0 25px 60px rgba(0,0,0,.45)!important}
+:is(#splash,#parentSplash) .login-title{color:#fff!important}:is(#splash,#parentSplash) .login-sub,:is(#splash,#parentSplash) .form-label{color:#cbd5e1!important}
+:is(#splash,#parentSplash) .form-input,html body #loginUser,html body #loginPass{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important}
+:is(#splash,#parentSplash) .form-input::placeholder{color:#94a3b8}
+html body button.btn-login,html body button[onclick="doLogin()"]{background:linear-gradient(135deg,#f0c040,#fde68a)!important;color:#1a1200!important;border-radius:14px!important}
+:is(#splash,#parentSplash) .login-card img{box-shadow:0 0 40px rgba(240,192,64,.7)!important}
+html body :is(#splash,#parentSplash) button[onclick^="showParentPortal"],html body :is(#splash,#parentSplash) button[onclick^="showAdminLogin"]{color:#e2e8f0!important}
+</style>
+
+<script>
+(function(){
+// ===== كارت دفع الرسوم بفودافون كاش في بوابة ولي الأمر (إضافة فقط، قراءة فقط) =====
+if(typeof window.switchParentTab!=='function')return;
+var VODA='01013308278', WA='201013308278';
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+window.feeCopyVoda=function(btn){
+  try{
+    var t=VODA, done=function(){try{btn.textContent='✔ تم النسخ';setTimeout(function(){btn.textContent='📋 نسخ الرقم';},2000);}catch(e){}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+    else{var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();done();}
+  }catch(e){}
+};
+window.feeOpenWA=function(name){
+  try{
+    var m='السلام عليكم يا مستر أحمد، ده إيصال تحويل الرسوم الشهرية للطالب/ة: '+name+'. هبعت صورة الإيصال (سكرين شوت) في الرسالة دي.';
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
+  }catch(e){}
+};
+function addTab(){
+  try{
+    if(document.getElementById('feeTabBtn'))return;
+    var tabs=[].slice.call(document.querySelectorAll('#parentApp .inner-tab'));
+    var pay=tabs.filter(function(t){return (t.getAttribute('onclick')||'').indexOf("'payments'")>-1;})[0];
+    if(!pay)return;
+    var b=document.createElement('div'); b.className='inner-tab'; b.id='feeTabBtn';
+    b.setAttribute('onclick',"switchParentTab('fees',this)"); b.textContent='💳 ادفع فودافون كاش';
+    pay.insertAdjacentElement('afterend',b);
+  }catch(e){}
+}
+addTab();
+var sp=window.switchParentTab;
+window.switchParentTab=function(tab,btn){
+  if(tab!=='fees'){return sp.apply(this,arguments);}
+  try{
+    document.querySelectorAll('#parentApp .inner-tab').forEach(function(t){t.classList.remove('active');});
+    if(btn)btn.classList.add('active');
+    var student=window._parentStudent; if(!student)return;
+    renderFeeTab(student);
+  }catch(e){}
+};
+function renderFeeTab(student){
+  try{
+    var c=document.getElementById('parentContent'); if(!c||!student)return;
+    c.innerHTML='';
+    var month=today().slice(0,7);
+    var pays=(DB.payments||[]).filter(function(p){return p.studentId===student.id&&p.month===month;});
+    var paid=pays.some(function(p){return p.status==='paid';});
+    var part=!paid&&pays.some(function(p){return p.status==='partial';});
+    var g=(DB.groups||[]).filter(function(x){return x.id===student.groupId;})[0];
+    var fee=Number((g&&g.fee)||(DB.settings&&DB.settings.monthlyFee)||0);
+    var st=paid?['✔ رسوم الشهر دي مدفوعة، شكراً ليك','rgba(22,163,74,.15)','#16a34a']
+         :part?['⚠ مدفوع جزء من رسوم الشهر','rgba(245,158,11,.18)','#b45309']
+         :['⚠ رسوم الشهر لسه ما اتدفعتش','rgba(220,38,38,.12)','#dc2626'];
+    var ph=/X/.test(VODA);
+    var nm=esc(student.name).replace(/'/g,'');
+    var h='<div id="feeVodaCard" style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);margin-bottom:20px;padding:16px 18px;text-align:right">'
+     +'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-weight:900;font-size:1.05rem;color:var(--txt)">💳 دفع الرسوم الشهرية</div>'
+     +'<span style="background:'+st[1]+';color:'+st[2]+';border-radius:20px;padding:4px 12px;font-size:.75rem;font-weight:700">'+st[0]+'</span></div>'
+     +(fee?'<div style="font-size:.85rem;color:var(--txt2);margin-top:8px">رسوم شهر '+esc(month)+': <b style="color:var(--txt)">'+esc(fmtMoney(fee))+'</b></div>':'')
+     +'<div style="margin-top:12px;background:var(--bg3);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.9;color:var(--txt)">'
+     +'<div style="font-weight:800;margin-bottom:4px">إزاي تدفع؟</div>'
+     +'<div>1) حوّل الرسوم على فودافون كاش للرقم:</div>'
+     +'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0"><b dir="ltr" style="font-size:1.2rem;letter-spacing:1px;color:#e60000">'+esc(VODA)+'</b>'
+     +'<button type="button" onclick="feeCopyVoda(this)" style="background:#e60000;color:#fff;border:none;border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:.8rem;cursor:pointer">📋 نسخ الرقم</button></div>'
+     +'<div>2) صوّر إيصال التحويل (سكرين شوت).</div><div>3) ابعته لنا على واتساب بالزرار اللي تحت، مع اسم الطالب.</div></div>'
+     +'<button type="button" onclick="feeOpenWA(\''+nm+'\')" style="width:100%;margin-top:12px;background:#16a34a;color:#fff;border:none;border-radius:12px;padding:12px;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer">📲 ابعت صورة الإيصال على واتساب</button>'
+     +'</div>';
+    c.innerHTML=h;
+  }catch(e){}
+}
+})();
+
+</script>
 </body>
 </html>
